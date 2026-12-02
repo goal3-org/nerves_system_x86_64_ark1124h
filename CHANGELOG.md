@@ -12,6 +12,30 @@ follows:
    releases, and Linux kernel updates. They're also made to fix bugs and add
    features to the build infrastructure.
 
+## v0.1.16
+
+The current Nerves build base and the current longterm 6.12 kernel, for their
+security and bug fixes. No configuration change: every option in
+`nerves_defconfig` resolves as before.
+
+* Linux 6.12.54 -> 6.12.120 (kernel.org longterm). `linux-6.12.defconfig` and
+  `linux.fragment` resolve to the same kernel configuration on both, apart
+  from four symbols the kernel selects itself.
+* `nerves_system_br` 1.34.4 -> 1.35.5
+  ([release notes](https://github.com/nerves-project/nerves_system_br/blob/v1.35.5/CHANGELOG.md)):
+  Buildroot 2026.05.2 -> 2026.08.2, Erlang/OTP 28.5.0.6 -> 28.5.0.9,
+  fwup 1.16.0 -> 1.17.2.
+* Packages on this system that change with it:
+  * GRUB 2.12 -> 2.14 (the boot loader; `post-build.sh` still builds
+    `grub.img` with the same modules and checks it fits in front of the
+    first partition)
+  * pppd 2.5.2 -> 2.5.5 (the 4G uplink)
+  * ca-certificates 20260223 -> 20260816+nmu1 (the eMudhra update)
+  * OpenSSL 3.6.3 -> 3.6.5, zlib 1.3.2 -> 1.4, libarchive 3.8.9 -> 3.8.10,
+    libpcap 1.10.6 -> 1.10.7, uboot-tools 2026.04 -> 2026.07
+* Unchanged: the toolchain (GCC 13.2; 1.35 does not need the 15.x toolchain),
+  OTP 28 and chrony 4.8.
+
 ## v0.1.15
 
 chrony, so ImpalaOS can serve time to the ward devices on sites without
