@@ -12,6 +12,23 @@ follows:
    releases, and Linux kernel updates. They're also made to fix bugs and add
    features to the build infrastructure.
 
+## v0.1.16
+
+The Nerves build base's security and bug fix release and the current longterm
+6.12 kernel, for their security and bug fixes. No configuration change: every
+option in `nerves_defconfig` resolves as before.
+
+* Linux 6.12.54 -> 6.12.120 (kernel.org longterm). `linux-6.12.defconfig` and
+  `linux.fragment` resolve to the same kernel configuration on both, apart
+  from four symbols the kernel selects itself.
+* `nerves_system_br` 1.34.4 -> 1.34.5
+  ([release notes](https://github.com/nerves-project/nerves_system_br/blob/v1.34.5/CHANGELOG.md)):
+  Buildroot 2026.05.2 -> 2026.05.3, fwup 1.16.0 -> 1.17.0.
+* Packages on this system that change with it: OpenSSL 3.6.3 -> 3.6.4.
+* Unchanged: the toolchain (GCC 13.2), Erlang/OTP 28.5.0.6, GRUB 2.12,
+  pppd 2.5.2 (the 4G uplink) and chrony 4.8. nerves_system_br 1.35 is left
+  for later: its pppd 2.5.5 no longer runs VintageNetMobile's `ip-up` hook.
+
 ## v0.1.15
 
 chrony, so ImpalaOS can serve time to the ward devices on sites without
