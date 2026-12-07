@@ -12,6 +12,17 @@ follows:
    releases, and Linux kernel updates. They're also made to fix bugs and add
    features to the build infrastructure.
 
+## v0.1.17
+
+The current longterm 6.12 kernel, for its security and bug fixes. Nothing
+else changes.
+
+* Linux 6.12.120 -> 6.12.121 (kernel.org longterm, released 2026-12-06). The
+  only Kconfig change in it is help text, so `linux-6.12.defconfig` and
+  `linux.fragment` resolve to the same kernel configuration.
+* Unchanged: `nerves_system_br` 1.34.5, the toolchain (GCC 13.2),
+  Erlang/OTP 28.5.0.6, GRUB 2.12, pppd 2.5.2 (the 4G uplink) and chrony 4.8.
+
 ## v0.1.16
 
 The Nerves build base's security and bug fix release and the current longterm
